@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no">
+    <meta charset="utf-8">
+    <title>Gasolindegiak eta Karga-puntuak - Euskadi</title>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+    <div id="filtros">
+        <h3>🔍 Bilaketa-iragazkiak</h3>
+        
+        <div class="checkbox-group">
+            <div class="checkbox-item">
+                <input type="checkbox" id="mostrarGasolineras" checked>
+                <label for="mostrarGasolineras">⛽ Gasolindegiak</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="mostrarPuntosRecarga" checked>
+                <label for="mostrarPuntosRecarga">⚡ Karga-puntuak</label>
+            </div>
+        </div>
+        
+        <div class="filtro-row">
+            <div class="filtro-item">
+                <label for="filtroProvincia">Probintzia:</label>
+                <select id="filtroProvincia">
+                    <option value="todas">Denak</option>
+                    <option value="ARABA/ÁLAVA">Araba</option>
+                    <option value="BIZKAIA">Bizkaia</option>
+                    <option value="GIPUZKOA">Gipuzkoa</option>
+                </select>
+            </div>
+            <div class="filtro-item">
+                <label for="filtroMunicipio">Udalerria:</label>
+                <select id="filtroMunicipio">
+                    <option value="todos">Guztiak</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="filtro-row">
+            <div class="filtro-item">
+                <label for="filtroCombustible">Erregai mota:</label>
+                <select id="filtroCombustible">
+                    <option value="todos">Guztiak</option>
+                    <option value="ninguno">Bat ere ez (karga bakarrik)</option>
+                    <option value="gasoleoA">A Gasolioa</option>
+                    <option value="gasolina95">95 Gasolina</option>
+                    <option value="gasolina98">98 Gasolina</option>
+                </select>
+            </div>
+            <div class="filtro-item">
+                <label for="filtroPotenciaRecarga">Karga-potentzia:</label>
+                <select id="filtroPotenciaRecarga">
+                    <option value="todas">Guztiak</option>
+                    <option value="rapida">Azkarra (≥50kW)</option>
+                    <option value="lenta">Motela (<50kW)</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="contador"></div>
+
+        <div class="leyenda">
+            <div class="leyenda-header" onclick="toggleLeyenda()">
+                <span>📌 Legenda</span>
+                <span class="leyenda-toggle" id="leyenda-toggle">▼</span>
+            </div>
+            <div class="leyenda-contenido" id="leyenda-contenido">
+                <div class="leyenda-item">
+                    <img src="http://maps.google.com/mapfiles/ms/micons/gas.png" alt="Gasolindegia">
+                    <span>Gasolindegia</span>
+                </div>
+                <div class="leyenda-item">
+                    <img src="http://maps.google.com/mapfiles/ms/micons/green.png" alt="Karga-puntua">
+                    <span>Karga-puntu elektrikoa</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading">Datuak kargatzen...</div>
+    <div id="map"></div>
+
+    <script src="scripts/app.js"></script>
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDzB4vqdmN1KChPicpG4phohVo4ROIXG4o&callback=initMap&loading=async">
+    </script>
+</body>
+</html>
